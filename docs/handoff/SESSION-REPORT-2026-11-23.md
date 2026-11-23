@@ -1,10 +1,9 @@
 # Session report: 2026-11-23
 
-The Claude Code sessions listed below were archived on 2026-11-23 to keep the Claude app responsive. This file records where each one left off, so a new session can pick up the work.
+The Claude Code sessions listed below were archived and then deleted on 2026-11-23 to keep the Claude app responsive. This file records where each one left off, so a new session can pick up the work.
 
 Read this with `HANDOFF.md` (the project brief and its Status section). If something here conflicts with `HANDOFF.md`, `HANDOFF.md` and the git history are more current.
 
-To reopen a session, go to the Claude app's sidebar → Archived, or use the session link while the app is installed.
 
 ## Open items
 
@@ -30,7 +29,7 @@ Branches not merged into the default branch:
 ### TVS Webflow project planning
 
 - **Active:** 2026-11-11 → 2026-11-19 17:52
-- **Session:** [local_c0f6e71c-ca7d-47e3-98f4-8c767c6eabcd](claude://claude.ai/epitaxy/local_c0f6e71c-ca7d-47e3-98f4-8c767c6eabcd) (archived)
+- **Session:** `local_c0f6e71c-ca7d-47e3-98f4-8c767c6eabcd` (deleted 2026-11-23)
 - **Started with:** "<pasted_content id="332e"> Continue the TVS Webflow project. A previous session prepared this workspace; nothing has been built in Webflow or the prototype yet. This session is for planning only: no Webflow writes until I approve the plan. Where things stand: - wf-tvs/ was filled in with `pnpm new-p…"
 - **Where it ended:** Every blog post's body images now load only as the reader scrolls near them: 11 posts, published to staging.
 - **Recent progress:**
@@ -41,7 +40,7 @@ Branches not merged into the default branch:
 ### Webflow build: variables and style guide
 
 - **Active:** 2026-11-12 → 2026-11-13 20:04
-- **Session:** [local_37de38e3-f3a1-422e-a727-06e913f0b0fc](claude://claude.ai/epitaxy/local_37de38e3-f3a1-422e-a727-06e913f0b0fc) (archived)
+- **Session:** `local_37de38e3-f3a1-422e-a727-06e913f0b0fc` (deleted 2026-11-23)
 - **Started with:** "Background (from the session that started this one): TVS Animal Hospitals: a Webflow rebuild of tvshospitals.com. A localhost prototype in `prototype/` (Vite) mirrors Webflow with the site's variables and class names; the person approved the style guide and the shell (top bar, nav, footer, CTA) and …"
 - **Where it ended:** Staging still shows Webflow's default favicon and webclip.
 - **Recent progress:**
@@ -52,7 +51,7 @@ Branches not merged into the default branch:
 ### Webflow build: remaining packs after landing
 
 - **Active:** 2026-11-13 → 2026-11-13 17:00
-- **Session:** [local_be7805a6-7f37-4153-afde-cb945d78e759](claude://claude.ai/epitaxy/local_be7805a6-7f37-4153-afde-cb945d78e759) (archived)
+- **Session:** `local_be7805a6-7f37-4153-afde-cb945d78e759` (deleted 2026-11-23)
 - **Started with:** "Another Claude session sent a message: <cross-session-message from="local_37de38e3-f3a1-422e-a727-06e913f0b0fc" from-name="Webflow build: variables and style guide"> The person wants speed ("we need to work fast"). Change of plan: don't wait for the landing done-marker; start now and run the packs I…"
 - **Status:** Webflow writes stopped; planning session adds Locations FAQ filter
 - **Recent progress:**
@@ -63,7 +62,7 @@ Branches not merged into the default branch:
 ### Webflow pack: Landing pages (3)
 
 - **Active:** 2026-11-13 → 2026-11-13 14:38
-- **Session:** [local_3f3d16f2-38f8-4643-ab82-f6c44b861f5d](claude://claude.ai/epitaxy/local_3f3d16f2-38f8-4643-ab82-f6c44b861f5d) (archived)
+- **Session:** `local_3f3d16f2-38f8-4643-ab82-f6c44b861f5d` (deleted 2026-11-23)
 - **Where it ended:** The landing pack is written: wf-tvs/docs/handoff/packs/landing.md, with no Webflow writes, edits to other files or commits.
 - **Recent progress:**
   - 2026-11-13 19:38 UTC: The landing pack is written: wf-tvs/docs/handoff/packs/landing.md, with no Webflow writes, edits to other files or commits. It still needs from others: the Locations/About pack classes, one video upload, a form-route call, two form-copy calls and a Reviews component.
@@ -71,7 +70,7 @@ Branches not merged into the default branch:
 ### Webflow pack: Locations template
 
 - **Active:** 2026-11-13 → 2026-11-13 14:36
-- **Session:** [local_784a16b8-24c9-4a61-b94d-28ea70bcdfd3](claude://claude.ai/epitaxy/local_784a16b8-24c9-4a61-b94d-28ea70bcdfd3) (archived)
+- **Session:** `local_784a16b8-24c9-4a61-b94d-28ea70bcdfd3` (deleted 2026-11-23)
 - **Where it ended:** I wrote the Locations template import pack to wf-tvs/docs/handoff/packs/locations-template.md.
 - **Recent progress:**
   - 2026-11-13 19:36 UTC: I wrote the Locations template import pack to wf-tvs/docs/handoff/packs/locations-template.md. Nothing was written to Webflow and nothing was committed. Nobody has tried the import yet, and four choices are left for the person.
@@ -79,7 +78,7 @@ Branches not merged into the default branch:
 ### Webflow pack: Registration pages (2)
 
 - **Active:** 2026-11-13 → 2026-11-13 14:33
-- **Session:** [local_d65df09a-defa-46f3-8df5-215c5c6a5465](claude://claude.ai/epitaxy/local_d65df09a-defa-46f3-8df5-215c5c6a5465) (archived)
+- **Session:** `local_d65df09a-defa-46f3-8df5-215c5c6a5465` (deleted 2026-11-23)
 - **Where it ended:** The registration pack is written at wf-tvs/docs/handoff/packs/registration.md: classes, markup for both forms, module hooks, live form and SEO settings, five MANUAL-TODO rows and a check list.
 - **Recent progress:**
   - 2026-11-13 19:32 UTC: The registration pack is written at wf-tvs/docs/handoff/packs/registration.md: classes, markup for both forms, module hooks, live form and SEO settings, five MANUAL-TODO rows and a check list. Nothing was written to Webflow or committed. Before staging, the repo's date-picker needs porting from the prototype.
@@ -87,7 +86,7 @@ Branches not merged into the default branch:
 ### Webflow pack: Services template
 
 - **Active:** 2026-11-13 → 2026-11-13 14:33
-- **Session:** [local_2fdd5a4f-0af1-41be-89d2-7a8df25b270c](claude://claude.ai/epitaxy/local_2fdd5a4f-0af1-41be-89d2-7a8df25b270c) (archived)
+- **Session:** `local_2fdd5a4f-0af1-41be-89d2-7a8df25b270c` (deleted 2026-11-23)
 - **Where it ended:** The Services template import pack is written at wf-tvs/docs/handoff/packs/services-template.md, ready for the build session.
 - **Recent progress:**
   - 2026-11-13 19:33 UTC: The Services template import pack is written at wf-tvs/docs/handoff/packs/services-template.md, ready for the build session. Nothing was written to Webflow and nothing was committed. Open items for the person: When-to-book photos, the Travel layout, and which label the phone cards show.
@@ -95,7 +94,7 @@ Branches not merged into the default branch:
 ### Webflow pack: Contact page
 
 - **Active:** 2026-11-13 → 2026-11-13 14:33
-- **Session:** [local_05304b97-010a-44a2-9af7-81c94710c77c](claude://claude.ai/epitaxy/local_05304b97-010a-44a2-9af7-81c94710c77c) (archived)
+- **Session:** `local_05304b97-010a-44a2-9af7-81c94710c77c` (deleted 2026-11-23)
 - **Where it ended:** The Contact import pack is written to wf-tvs/docs/handoff/packs/contact.md.
 - **Recent progress:**
   - 2026-11-13 19:33 UTC: The Contact import pack is written to wf-tvs/docs/handoff/packs/contact.md. It covers classes and variables, importer-safe markup, form settings, module hooks, manual-step rows and a check list. Nothing was written to Webflow and nothing was committed. The contact-tabs module still has to be ported to the repo.
@@ -103,7 +102,7 @@ Branches not merged into the default branch:
 ### Webflow pack: Navigation edit page
 
 - **Active:** 2026-11-13 → 2026-11-13 14:32
-- **Session:** [local_45a92261-7593-4048-a603-34d3646b383a](claude://claude.ai/epitaxy/local_45a92261-7593-4048-a603-34d3646b383a) (archived)
+- **Session:** `local_45a92261-7593-4048-a603-34d3646b383a` (deleted 2026-11-23)
 - **Where it ended:** The Navigation page import pack is written to wf-tvs/docs/handoff/packs/navigation.md.
 - **Recent progress:**
   - 2026-11-13 19:32 UTC: The Navigation page import pack is written to wf-tvs/docs/handoff/packs/navigation.md. Nothing was written to Webflow and nothing was committed. Two items are open: G | Nav Landing needs the landing pack's P28 variables, and the optional Call Chooser stage needs one repo CSS rule.
@@ -111,7 +110,7 @@ Branches not merged into the default branch:
 ### Webflow pack: Blog post template
 
 - **Active:** 2026-11-13 → 2026-11-13 14:32
-- **Session:** [local_f6b497cd-d995-436c-ae10-786b567a9242](claude://claude.ai/epitaxy/local_f6b497cd-d995-436c-ae10-786b567a9242) (archived)
+- **Session:** `local_f6b497cd-d995-436c-ae10-786b567a9242` (deleted 2026-11-23)
 - **Where it ended:** The blog post import pack is written at wf-tvs/docs/handoff/packs/blog-post.md, after read-only checks in Webflow.
 - **Recent progress:**
   - 2026-11-13 19:32 UTC: The blog post import pack is written at wf-tvs/docs/handoff/packs/blog-post.md, after read-only checks in Webflow. Nothing was written to Webflow and nothing was committed. Two design choices are left for the person to make before import.
@@ -119,7 +118,7 @@ Branches not merged into the default branch:
 ### Webflow pack: Blog index
 
 - **Active:** 2026-11-13 → 2026-11-13 14:32
-- **Session:** [local_f1d7cea9-7e06-4e18-9407-051fc750cede](claude://claude.ai/epitaxy/local_f1d7cea9-7e06-4e18-9407-051fc750cede) (archived)
+- **Session:** `local_f1d7cea9-7e06-4e18-9407-051fc750cede` (deleted 2026-11-23)
 - **Where it ended:** The Blog index pack is at wf-tvs/docs/handoff/packs/blog-index.md.
 - **Recent progress:**
   - 2026-11-13 19:32 UTC: The Blog index pack is at wf-tvs/docs/handoff/packs/blog-index.md. It recommends the blog-filter module over Finsweet. Two content calls block the import: no post has Featured on, and 8 future-dated posts that aren't on live are published on staging.
@@ -127,7 +126,7 @@ Branches not merged into the default branch:
 ### Webflow pack: About page
 
 - **Active:** 2026-11-13 → 2026-11-13 14:31
-- **Session:** [local_3633979a-8ede-4bb3-ac97-c644c84f35fd](claude://claude.ai/epitaxy/local_3633979a-8ede-4bb3-ac97-c644c84f35fd) (archived)
+- **Session:** `local_3633979a-8ede-4bb3-ac97-c644c84f35fd` (deleted 2026-11-23)
 - **Where it ended:** The About import pack is written at wf-tvs/docs/handoff/packs/about.md.
 - **Recent progress:**
   - 2026-11-13 19:31 UTC: The About import pack is written at wf-tvs/docs/handoff/packs/about.md. It covers classes, variables, WHTML, components, images, CMS, live SEO, manual Designer rows and a check list. Nothing was written to Webflow and nothing was committed.
@@ -135,7 +134,7 @@ Branches not merged into the default branch:
 ### Webflow pack: Services index
 
 - **Active:** 2026-11-13 → 2026-11-13 14:29
-- **Session:** [local_cb6dd3d9-14d5-45ac-af82-5fb75482ee7a](claude://claude.ai/epitaxy/local_cb6dd3d9-14d5-45ac-af82-5fb75482ee7a) (archived)
+- **Session:** `local_cb6dd3d9-14d5-45ac-af82-5fb75482ee7a` (deleted 2026-11-23)
 - **Where it ended:** The Services index pack is written to wf-tvs/docs/handoff/packs/services-index.md.
 - **Recent progress:**
   - 2026-11-13 19:29 UTC: The Services index pack is written to wf-tvs/docs/handoff/packs/services-index.md. Nothing is blocking it. The builder needs to make the Services and Reviews components from Home's sections first. Nothing was written to Webflow and nothing is committed.

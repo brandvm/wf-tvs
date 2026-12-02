@@ -41,6 +41,21 @@ published.
    we want here — no scroll lock, no preloader while designing.
 ------------------------------------------------------------ -->
 <meta name="theme-color" content="#000000" />
+<!-- Google Tag Manager (site-specific, carried over from the old site).
+     Off on webflow.io and the Designer preview so testing never reaches the
+     client's reports; add ?gtm=1 to a staging URL to load it there (Tag
+     Assistant's own gtm_debug parameter works too). Custom domains: always on. -->
+<script id="gtm-loader">
+  (function (w, d, id) {
+    w.dataLayer = w.dataLayer || [];
+    if (/\.webflow\.(io|com)$/.test(location.hostname) && !/[?&]gtm/.test(location.search)) return;
+    w.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    var s = d.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=' + id;
+    d.head.appendChild(s);
+  })(window, document, 'GTM-W4QNPPMP');
+</script>
 <!-- The two text fonts, fetched before the stylesheet asks for them: the
      page paints in its own type sooner and doesn't shift when they swap in
      (Lighthouse LCP and CLS, 2026-11-19). Site-specific URLs: Site settings ›

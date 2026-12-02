@@ -25,6 +25,69 @@ collected from client repos into those files.
 
 ## This project
 
+### 2026-12-02 · A combo's desktop gradient beat the base class's phone gradient
+- Area: designer
+- Scope: template-candidate
+- Symptom: on phones the Home photo ended in a hard line: the Mobile gradient set on Home Hero Shade never showed.
+- Cause: MANUAL-TODO D bound the gradient on the combo S Bg Overlay + Home Hero Shade, whose two-class selector beats the one-class Mobile style.
+- Fix: the Mobile gradient is set on the combo, with stops in em to end at the photo's bottom (30em). Check every breakpoint after binding a value on a combo.
+- Status: fixed on staging
+- Found by: human + claude
+
+### 2026-12-02 · `.post-body.w-richtext a` overrides a Designer style (asked for)
+- Area: css
+- Scope: project
+- Symptom: article links are blue through a nested rich-text style; the person wants the text's colour with an underline.
+- Cause: nested rich-text styles can't be reached by the API.
+- Fix: `override-webflow` rule in `src/styles.css`; MANUAL-TODO FF moves it to the Designer.
+- Status: open (FF)
+- Found by: human
+
+### 2026-12-02 · Reordering cards in a scroll-snap row: turn snapping off first
+- Area: js
+- Scope: template-candidate
+- Symptom: the looping reviews (module slider) kept reordering themselves at 360px wide and skipped cards; fine at 320, 375, 390.
+- Cause: after a card moved, the browser snapped back to the old scroll position, which counted as a new scroll and moved another card.
+- Fix: `scroll-snap-type: none` and `overflow-anchor: none` while a card moves, snapping back on at rest, and scrolls the module causes itself don't count. Test a range of widths: 23 now pass.
+- Status: fixed
+- Found by: claude
+
+### 2026-12-02 · `wf:overflow` misses what the sticky nav cuts off
+- Area: css
+- Scope: template-candidate
+- Symptom: the overflow check was clean at 12 widths, but the nav's last button ran off the screen between 992 and about 1206px.
+- Cause: not confirmed; an ancestor clips the overflow, so the document never scrolls sideways and the check skips the element.
+- Fix: compare the last nav button's right edge with Nav Inner's at laptop widths. The nav now shrinks with clamp() values in Layout variables (base mode only; tablet and phone modes unchanged).
+- Status: fixed on staging; the check itself is open
+- Found by: claude
+
+### 2026-12-02 · `create_asset` with a known MD5 returns the existing asset and renames it
+- Area: mcp
+- Scope: template-candidate
+- Symptom: `create_asset` for a file already on the site returned the old asset id and changed its display name to the new file name.
+- Cause: assets are matched by hash.
+- Fix: list assets by MD5 or size first; restore the name with `update_asset` (`display_name`).
+- Status: workaround confirmed
+- Found by: claude
+
+### 2026-12-02 · Polling a page during a publish can pin its old copy in the CDN
+- Area: mcp
+- Scope: template-candidate
+- Symptom: after `publish_site`, every page showed the changes except Home, which kept "Last Published" from the day before, with any query string, for over 4 minutes.
+- Cause: likely a check loop that requested `/` every 5 s: the CDN stored the old page in the second of the publish (`last-modified` = publish time) and kept it.
+- Fix: publish again and don't request the pages for about a minute. Compare the `Last Published` comment in the HTML, not only a marker, before calling a page stale.
+- Status: workaround confirmed
+- Found by: claude
+
+### 2026-12-02 · JSON-LD per CMS item: Embeds inside conditional blocks; template head code for posts
+- Area: mcp
+- Scope: template-candidate
+- Symptom: the clinics' structured data (opening hours) can't be built from CMS text fields on a template.
+- Cause: JSON-LD needs values in another format than the fields hold.
+- Fix: one `HtmlEmbed` (element builder, setting key `code`) with each clinic's JSON inside the Div already shown only for that clinic; unmatched conditional blocks are not published at all. Blog posts: template head code with `{{wf {&quot;path&quot;:&quot;…&quot;,&quot;type&quot;:&quot;…&quot;\} }}` tokens works through `set_page_freeform_code`, dates (`Date`) included. Apostrophes still come out as `&#39;`.
+- Status: workaround confirmed (staging, 2026-12-02)
+- Found by: claude
+
 ### 2026-11-19 · Images by API get no srcset; a DOM `<img>` takes one
 - Area: mcp
 - Scope: template-candidate

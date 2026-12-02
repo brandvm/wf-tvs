@@ -9,6 +9,7 @@ import { initFocusModality } from './modules/focus-modality';
 import { initSelect } from './modules/select';
 import { initDatePicker } from './modules/date-picker';
 import { initNav } from './modules/nav';
+import { initNavScrolled } from './modules/nav-scrolled';
 import { initDraggableMarquee } from './modules/draggable-marquee';
 import { initMarqueeClip } from './modules/marquee-clip';
 import { initSmoothScroll } from './modules/smooth-scroll';
@@ -19,6 +20,7 @@ import { initReveal } from './modules/reveal';
 import { initInteractiveCollage } from './modules/interactive-collage';
 import { initAccordion } from './modules/accordion';
 import { initSlider } from './modules/slider';
+import { initServiceLink } from './modules/service-link';
 import { initReviewModal } from './modules/review-modal';
 import { initContactTabs } from './modules/contact-tabs';
 import { initBlogFilter } from './modules/blog-filter';
@@ -27,6 +29,7 @@ import { initShareLinks } from './modules/share-links';
 import { initStickyCta } from './modules/sticky-cta';
 import { initFormReveal } from './modules/form-reveal';
 import { initLazyVideo } from './modules/lazy-video';
+import { initLocationVideo } from './modules/location-video';
 
 // Each module runs in isolation: one that throws is logged and skipped,
 // and every module after it still initializes.
@@ -55,6 +58,7 @@ function boot() {
   run('select', initSelect);
   run('date-picker', initDatePicker);
   run('nav', initNav);
+  run('nav-scrolled', initNavScrolled);
   run('draggable-marquee', initDraggableMarquee);
   run('marquee-clip', initMarqueeClip);
   run('smooth-scroll', initSmoothScroll);
@@ -67,6 +71,7 @@ function boot() {
   run('interactive-collage', initInteractiveCollage);
   run('accordion', initAccordion);
   run('slider', initSlider);
+  run('service-link', initServiceLink);
   run('review-modal', initReviewModal);
   run('contact-tabs', initContactTabs);
   run('blog-filter', initBlogFilter);
@@ -75,6 +80,7 @@ function boot() {
   run('form-reveal', initFormReveal);
   run('sticky-cta', initStickyCta);
   run('lazy-video', initLazyVideo);
+  run('location-video', initLocationVideo);
   run('style-guide-nav', initStyleGuideNav);
   // Add project feature initializers here: run('<name>', init<Name>);
 }

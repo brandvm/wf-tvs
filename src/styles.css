@@ -557,6 +557,19 @@ html.lenis body {
   transform: rotate(180deg);
 }
 
+/* repo-css: js-state, designer-cant — the nav bar's line while the page is
+   scrolled (module nav-scrolled): color-mix() of the text colour, and :has()
+   to drop it while a menu that draws its own top line is open. The border
+   itself is set on Nav Bar in the Designer, transparent. */
+.nav-bar.is-scrolled {
+  border-bottom-color: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.nav-bar.is-scrolled:has(.nav-sheet.is-open),
+[data-nav]:has([data-nav-panels].is-open) .nav-bar.is-scrolled {
+  border-bottom-color: transparent;
+}
+
 /* The location pages' service accordion (module accordion sets .is-open on the tile). */
 .service-tile.is-open .faq-toggle {
   background-color: var(--_colors---brand--ink, #080829);
@@ -819,9 +832,21 @@ html.lenis body {
   .home-hero-actions .button-color,
   .home-hero-actions .button-size,
   .services-banner-actions .button-color,
-  .services-banner-actions .button-size {
+  .services-banner-actions .button-size,
+  .service-tile-more .button-color,
+  .service-tile-more .button-size {
     width: 100%;
   }
+}
+
+/* repo-css: override-webflow — links in article text keep the text's own
+   colour and are told apart by the underline only (asked for by the person,
+   2026-12-02). The blue is a nested rich-text style the API can't reach
+   (GOTCHAS 2026-12-02); once it is removed in the Designer this can go. */
+.post-body.w-richtext a,
+.post-body.w-richtext a:hover {
+  color: inherit;
+  text-decoration: underline;
 }
 
 /* repo-css: designer-cant — -webkit-backdrop-filter and mask-image. The proof
@@ -851,6 +876,16 @@ html.lenis body {
 
 .review-track::-webkit-scrollbar {
   display: none;
+}
+
+/* repo-css: designer-cant — a negative margin worked out from a variable. On
+   phones the row runs to both screen edges, so the centred card has a piece
+   of its neighbours on each side instead of a cut-off one on the right. */
+@media screen and (max-width: 767px) {
+  .review-track {
+    margin-right: calc(var(--_layout---section--padding-h, 1.25em) * -1);
+    margin-left: calc(var(--_layout---section--padding-h, 1.25em) * -1);
+  }
 }
 
 .review-card-text {

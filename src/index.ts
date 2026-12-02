@@ -6,6 +6,7 @@ import { initPlaceholders } from './modules/placeholders';
 import { initUniqueFormIds } from './modules/unique-form-ids';
 import { initStyleGuideNav } from './modules/style-guide-nav';
 import { initFocusModality } from './modules/focus-modality';
+import { initLabelFor } from './modules/label-for';
 import { initSelect } from './modules/select';
 import { initDatePicker } from './modules/date-picker';
 import { initNav } from './modules/nav';
@@ -56,6 +57,7 @@ function boot() {
   // Project features, in the prototype's order (prototype/src/main.ts).
   run('year', () => document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = String(new Date().getFullYear()))));
   run('focus-modality', initFocusModality);
+  run('label-for', initLabelFor);
   run('select', initSelect);
   run('date-picker', initDatePicker);
   run('nav', initNav);

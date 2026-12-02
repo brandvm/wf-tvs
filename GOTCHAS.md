@@ -25,6 +25,15 @@ collected from client repos into those files.
 
 ## This project
 
+### 2026-12-02 · A label published with an empty `for` ignores clicks
+- Area: js
+- Scope: template-candidate
+- Symptom: the landing forms' "Yes, we're clients" / "New here" chips did not react to clicks (only the 1px radio in the centre did), and the "N/A" text did not tick its checkbox.
+- Cause: Webflow publishes `for=""` on labels with no field set; with a `for` that matches nothing, the browser ignores the field inside the label. The chips' selected look (`:has(:checked)`) was also never ported from the prototype.
+- Fix: module `label-for` removes the empty attribute from labels that hold a field; the two `:has()` rules are in `src/styles.css`. Test clicks near the edge of a choice, not in its centre.
+- Status: fixed
+- Found by: human
+
 ### 2026-12-02 · ScrollTrigger measures once; cards came in late, early or never
 - Area: js
 - Scope: template-candidate

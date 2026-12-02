@@ -1055,6 +1055,19 @@ html.lenis body {
   }
 }
 
+/* repo-css: designer-cant — :has(). The landing forms' "Have you visited
+   before?" chips: the chosen one, and the keyboard focus ring (the radio
+   itself is invisible). The rest of the chip is in the Designer. */
+.form-chip:has(.form-chip-input:checked) {
+  border-color: var(--_colors---brand--accent, #1c1ce6);
+  background-color: var(--_colors---blue-tint--blue-16, #dde2fc);
+  color: var(--_colors---brand--accent, #1c1ce6);
+}
+.form-chip:has(.form-chip-input:focus-visible) {
+  outline: var(--_spacing---2, .125em) solid var(--_colors-semantic---form--focus, #1c1ce6);
+  outline-offset: var(--_spacing---2, .125em);
+}
+
 /* repo-css: designer-cant — CSS counters and ::before. Each Service Item on
    the Services template is numbered 01, 02… within its group (a CMS list
    can't number its items). Display, alignment and gap of the title are in

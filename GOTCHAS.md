@@ -25,6 +25,15 @@ collected from client repos into those files.
 
 ## This project
 
+### 2026-12-02 · Setting `src` on an image Webflow gave a `srcset` changes nothing
+- Area: js
+- Scope: template-candidate
+- Symptom: every review popup showed the first review's photo.
+- Cause: the module set `src`, but the popup's Image carries Webflow's `srcset` for its placeholder photo, and the browser prefers `srcset`.
+- Fix: remove `srcset` and `sizes` before setting `src` (module review-modal). Check `currentSrc` in tests, not `src`.
+- Status: fixed
+- Found by: human
+
 ### 2026-12-02 · A combo's desktop gradient beat the base class's phone gradient
 - Area: designer
 - Scope: template-candidate

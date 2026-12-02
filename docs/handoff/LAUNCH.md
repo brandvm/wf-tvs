@@ -84,10 +84,15 @@ wf-tvs.webflow.io only.
       only past the edge at 1280): fixed on staging with fluid Layout variables
       (Nav/Padding H, Nav/Logo Height, new Nav/Gap). Dental H1: non-breaking
       hyphen in "X‑Rays". Diagnostics H1 still splits; its item is a draft.
-- [ ] **Diagnostics service item is a Draft** with unpublished changes; the
-      published page still shows the older JPEG hero photo. Publish or discard?
-- [ ] Service page H1 is wider than its column at exactly 992px on Dental and
-      Travel (long words beside the fixed 540px photo).
+- [x] Diagnostics published (the person, 2026-12-02): lighter hero photo, non-breaking
+      hyphen in "X‑Rays".
+- [x] Service H1 ran on one long line on wide screens: capped at its 1440 width
+      (new Layout variable Service Hero/Text Width, 44.75em). On staging.
+- [ ] Service page titles at 992 to about 1100px run past their space (When to
+      book steps; some H1s at 992). A fix (Book Card min-width 50%, Service
+      Hero/Photo Width min(33.75em, 45%)) was reverted by the person 2026-12-02.
+- [x] Article dates showed a day early: all 27 saved times moved from 00:00 to
+      12:00 UTC (drafts stay drafts). Set new posts to midday, not midnight.
 
 ## Check in site settings (not visible from outside)
 

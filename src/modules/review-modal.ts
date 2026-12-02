@@ -18,13 +18,22 @@ export function initReviewModal() {
   const slot = <T extends HTMLElement>(name: string) =>
     modal.querySelector<T>(`[data-review-modal-${name}]`) ?? (byClass[name] ? modal.querySelector<T>(byClass[name]) : null);
   let opener: HTMLElement | null = null;
+  // Webflow writes a srcset of its own photo on the popup's image, and the
+  // browser prefers it to src: without removing it every review showed the
+  // same picture.
+  const show = (name: string, from: HTMLImageElement | null) => {
+    const image = slot<HTMLImageElement>(name)!;
+    image.removeAttribute('srcset');
+    image.removeAttribute('sizes');
+    image.src = from?.currentSrc || from?.src || '';
+  };
   const lock = (on: boolean) => window.dispatchEvent(new CustomEvent(on ? 'scroll:lock' : 'scroll:unlock'));
   const open = (card: HTMLElement) => {
     const photo = card.querySelector<HTMLImageElement>('.review-card-photo');
     const avatar = card.querySelector<HTMLImageElement>('.review-author-avatar');
     const name = card.querySelector('.review-author-name')?.textContent ?? '';
-    slot<HTMLImageElement>('photo')!.src = photo?.currentSrc || photo?.src || '';
-    slot<HTMLImageElement>('avatar')!.src = avatar?.currentSrc || avatar?.src || '';
+    show('photo', photo);
+    show('avatar', avatar);
     slot('text')!.innerHTML = card.querySelector('.review-card-text')?.innerHTML ?? '';
     slot('name')!.textContent = name;
     slot('place')!.textContent = card.querySelector('.review-author-place')?.textContent ?? '';

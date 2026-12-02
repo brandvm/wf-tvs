@@ -47,6 +47,25 @@ wf-tvs.webflow.io only.
 - [x] Reviews loop (module `slider`), centred and edge to edge on phones. Waits
       for the push.
 - [x] Article links in the text's colour, underlined. Waits for the push.
+- [x] Home About collage: team and vet photos replaced from Figma (311:15, 311:22), new
+      alt text. On staging.
+- [x] About Us hero photo replaced from Figma (291:925). On staging. The full photo (1448x1086,
+      the largest in Figma) is used, framed by About Hero Photo and the Layout variables About
+      Hero/Photo Width and Photo Top (992px up), and by its Tablet and Mobile styles.
+- [x] About Us story photo is the clinic video, autoplay, no button (asked for). On staging. Same
+      file and module (`location-video`) as the location pages; the module needs a button, so the
+      block holds a `hidden` one. Reduced motion or Data Saver shows the still.
+- [ ] No pause control on that video (WCAG 2.2.2). The person's choice, 2026-12-02.
+- [x] Ten service hero photos replaced from Figma (frames 307:3 to 307:201), new alt text. On
+      staging. Tablet: Service Hero Media is 5:4 (max 44em) and the photo sits at 50% 15%, so the
+      portrait photos keep their heads; phones keep Photo Height, with the same position.
+- [x] Both location card photos replaced from Figma (313:41, 313:61). On staging.
+- [x] Home hero: "1,000+ happy customers". Home Team section no longer jumps (Team List). On staging.
+- [x] Cards that came in late or never (modules `reveal`, `scroll-refresh`), and the lines above the
+      first row in How we can help (untitled groups). On staging.
+- [ ] About Us team photo is a dachshund, but its alt text still describes the team.
+- [ ] The name sewn on the blue scrubs is garbled and differs in the three new photos (Home team,
+      Home vet, About hero). Owner: person, before launch.
 
 ## Must fix before launch
 

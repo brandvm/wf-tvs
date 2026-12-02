@@ -17,6 +17,7 @@ import { initCallChooser } from './modules/call-chooser';
 import { initParallax } from './modules/parallax';
 import { initRise } from './modules/rise';
 import { initReveal } from './modules/reveal';
+import { initScrollRefresh } from './modules/scroll-refresh';
 import { initInteractiveCollage } from './modules/interactive-collage';
 import { initAccordion } from './modules/accordion';
 import { initSlider } from './modules/slider';
@@ -66,6 +67,7 @@ function boot() {
   run('parallax', initParallax);
   run('rise', initRise);
   run('reveal', initReveal);
+  run('scroll-refresh', initScrollRefresh);
   // cms-color is not ported: it stood in for the CMS binding of the
   // wrapper's text colour to the item's Service colour field.
   run('interactive-collage', initInteractiveCollage);

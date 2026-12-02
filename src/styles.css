@@ -1069,6 +1069,22 @@ html.lenis body {
   letter-spacing: 0;
 }
 
+/* repo-css: designer-cant — :first-child on the list wrapper and the second
+   item by position. A group without a title (Dental Care, Urgent Care…) has
+   nothing above its first row, so that row drops its line and the space over
+   it. Groups with a title keep the line under the title. The title is not
+   published when its field is empty, so the list is then the first child. */
+.help-group > .w-dyn-list:first-child .help-item:first-child {
+  padding-top: 0;
+  border-top-width: 0;
+}
+@media (min-width: 768px) {
+  .help-group > .w-dyn-list:first-child .help-item:nth-child(2) {
+    padding-top: 0;
+    border-top-width: 0;
+  }
+}
+
 /* repo-css: designer-cant — @keyframes, color-mix() and descendant hover.
    The Services template's live dot pulses, and its clinic phone cards ring
    their phone well like the Call button. Off for reduced motion. */

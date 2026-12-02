@@ -25,6 +25,24 @@ collected from client repos into those files.
 
 ## This project
 
+### 2026-12-02 · ScrollTrigger measures once; cards came in late, early or never
+- Area: js
+- Scope: template-candidate
+- Symptom: location cards appeared long after they were on screen (Services), and never on Contact, the Blog gallery and the location pages' gallery.
+- Cause: `reveal` used `ScrollTrigger.batch`, which measures the page when it starts. Modules that run after it (accordion, contact-tabs, blog-filter) and late photos then change the page's height. ScrollTrigger refreshes itself on load and resize only, and the bundle starts after load.
+- Fix: `reveal` uses IntersectionObserver with a huge top margin (items jumped over count as entered; a clipped marquee is watched as a group). New module `scroll-refresh` calls `ScrollTrigger.refresh(true)` when the body's height changes, for parallax, rise and the marquee. Test by scrolling every page and logging each card's position when it starts.
+- Status: fixed
+- Found by: human + claude
+
+### 2026-12-02 · A Collection List in a centred column is as wide as its content
+- Area: designer
+- Scope: template-candidate
+- Symptom: Home's Team section was 508px tall and jumped to 2036px when its photos loaded.
+- Cause: the list wrapper has no width, and its parent centres its children, so before the lazy photos load the list is 2px wide and the 3:4 cards have no height.
+- Fix: class Team List (width 100%) on the wrapper.
+- Status: fixed on staging
+- Found by: claude
+
 ### 2026-12-02 · Setting `src` on an image Webflow gave a `srcset` changes nothing
 - Area: js
 - Scope: template-candidate

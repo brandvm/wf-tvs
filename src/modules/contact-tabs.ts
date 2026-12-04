@@ -39,6 +39,9 @@ export function initContactTabs() {
       if (empty) empty.hidden = index >= 0;
       // Until a clinic is chosen the switch is marked (yellow box, Start here).
       root.toggleAttribute('data-contact-tabs-waiting', index < 0);
+      root.setAttribute('data-contact-tabs-ready', '');
+      // The Contact head script's early pick has done its job.
+      document.documentElement.removeAttribute('data-contact-clinic');
       if (focus && index >= 0) tabs[index].focus();
     };
 

@@ -1055,25 +1055,50 @@ html.lenis body {
   }
 }
 
-/* repo-css: js-state — module contact-tabs marks the Contact switch with
-   [data-contact-tabs-waiting] until a clinic is chosen: the box turns
-   yellow and its "Start here" tag (Contact Switch Tag, hidden in the
-   Designer) shows. designer-cant — a descendant of a combo state: the chosen
+/* repo-css: js-state — the Contact clinic choice, set from the first frame
+   so nothing jumps when the bundle starts after load. Until a clinic is
+   chosen: the switch box is yellow with its "Start here" tag (Contact Switch
+   Tag), the "Choose a clinic" message shows and both forms are hidden. A
+   clinic is chosen early by the Contact head script (html[data-contact-
+   clinic], from #hash, ?clinic or the previous page), then by module
+   contact-tabs ([data-contact-tabs-ready], the chosen panel not [hidden]).
+   The head's <noscript> shows both forms without JavaScript. The chosen
    clinic's dot fills in yellow. */
-[data-contact-tabs-waiting] .contact-switch {
+.contact-panel { display: none; }
+[data-contact-tabs-ready] .contact-panel:not([hidden]),
+html[data-contact-clinic="north-york"] #north-york,
+html[data-contact-clinic="parliament"] #parliament { display: block; }
+html[data-contact-clinic] [data-contact-tabs-empty] { display: none; }
+.contact-switch {
   background-color: var(--_colors---yellow-tint--yellow-20, #ffdd2133);
   box-shadow: inset 0 0 0 var(--_spacing---2, .125em) var(--_colors---brand--yellow, #ffdd21);
 }
-[data-contact-tabs-waiting] .contact-switch-tag { display: block; }
-[data-contact-tabs-waiting] .contact-switch-label { color: var(--_colors---brand--ink, #080829); }
-[data-contact-tabs-waiting] .contact-option { border-color: var(--_colors---ink-tint--ink-12, #0808291f); }
-.contact-option.is-active .contact-option-radio { border-color: var(--_colors---brand--ink, #080829); }
-.contact-option.is-active .contact-option-dot {
+.contact-switch-tag { display: block; }
+.contact-switch-label { color: var(--_colors---brand--ink, #080829); }
+.contact-option { border-color: var(--_colors---ink-tint--ink-12, #0808291f); }
+[data-contact-tabs-ready]:not([data-contact-tabs-waiting]) .contact-switch,
+html[data-contact-clinic] .contact-switch {
+  background-color: var(--_colors---blue-tint--blue-8, #eef0fe);
+  box-shadow: none;
+}
+[data-contact-tabs-ready]:not([data-contact-tabs-waiting]) .contact-switch-tag,
+html[data-contact-clinic] .contact-switch-tag { display: none; }
+[data-contact-tabs-ready]:not([data-contact-tabs-waiting]) .contact-option:not(.is-active),
+html[data-contact-clinic] .contact-option:not(.is-active) { border-color: transparent; }
+.contact-option.is-active,
+html[data-contact-clinic="north-york"] [data-contact-tab="north-york"],
+html[data-contact-clinic="parliament"] [data-contact-tab="parliament"] { border-color: var(--_colors---brand--accent, #1c1ce6); }
+.contact-option.is-active .contact-option-radio,
+html[data-contact-clinic="north-york"] [data-contact-tab="north-york"] .contact-option-radio,
+html[data-contact-clinic="parliament"] [data-contact-tab="parliament"] .contact-option-radio { border-color: var(--_colors---brand--ink, #080829); }
+.contact-option.is-active .contact-option-dot,
+html[data-contact-clinic="north-york"] [data-contact-tab="north-york"] .contact-option-dot,
+html[data-contact-clinic="parliament"] [data-contact-tab="parliament"] .contact-option-dot {
   transform: scale(1);
   background-color: var(--_colors---brand--yellow, #ffdd21);
 }
 @media (max-width: 767px) {
-  [data-contact-tabs-waiting] .contact-switch { margin-top: var(--_spacing---8, .5em); }
+  .contact-switch { margin-top: var(--_spacing---8, .5em); }
 }
 
 /* repo-css: designer-cant — :has(). The landing forms' "Have you visited

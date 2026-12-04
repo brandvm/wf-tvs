@@ -1063,7 +1063,7 @@ html.lenis body {
    clinic], from #hash, ?clinic or the previous page), then by module
    contact-tabs ([data-contact-tabs-ready], the chosen panel not [hidden]).
    The head's <noscript> shows both forms without JavaScript. The chosen
-   clinic's dot fills in yellow. */
+   clinic's dot fills in blue. */
 .contact-panel { display: none; }
 [data-contact-tabs-ready] .contact-panel:not([hidden]),
 html[data-contact-clinic="north-york"] #north-york,
@@ -1090,12 +1090,12 @@ html[data-contact-clinic="north-york"] [data-contact-tab="north-york"],
 html[data-contact-clinic="parliament"] [data-contact-tab="parliament"] { border-color: var(--_colors---brand--accent, #1c1ce6); }
 .contact-option.is-active .contact-option-radio,
 html[data-contact-clinic="north-york"] [data-contact-tab="north-york"] .contact-option-radio,
-html[data-contact-clinic="parliament"] [data-contact-tab="parliament"] .contact-option-radio { border-color: var(--_colors---brand--ink, #080829); }
+html[data-contact-clinic="parliament"] [data-contact-tab="parliament"] .contact-option-radio { border-color: var(--_colors---brand--accent, #1c1ce6); }
 .contact-option.is-active .contact-option-dot,
 html[data-contact-clinic="north-york"] [data-contact-tab="north-york"] .contact-option-dot,
 html[data-contact-clinic="parliament"] [data-contact-tab="parliament"] .contact-option-dot {
   transform: scale(1);
-  background-color: var(--_colors---brand--yellow, #ffdd21);
+  background-color: var(--_colors---brand--accent, #1c1ce6);
 }
 @media (max-width: 767px) {
   .contact-switch { margin-top: var(--_spacing---8, .5em); }

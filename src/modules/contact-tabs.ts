@@ -37,6 +37,8 @@ export function initContactTabs() {
         panels[i]!.hidden = !on;
       });
       if (empty) empty.hidden = index >= 0;
+      // Until a clinic is chosen the switch is marked (yellow box, Start here).
+      root.toggleAttribute('data-contact-tabs-waiting', index < 0);
       if (focus && index >= 0) tabs[index].focus();
     };
 

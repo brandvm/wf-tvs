@@ -24,7 +24,6 @@ import { initAccordion } from './modules/accordion';
 import { initSlider } from './modules/slider';
 import { initServiceLink } from './modules/service-link';
 import { initReviewModal } from './modules/review-modal';
-import { initClinicPrompt } from './modules/clinic-prompt';
 import { initContactTabs } from './modules/contact-tabs';
 import { initBlogFilter } from './modules/blog-filter';
 import { initOpenHours } from './modules/open-hours';
@@ -79,7 +78,6 @@ function boot() {
   run('service-link', initServiceLink);
   run('review-modal', initReviewModal);
   run('contact-tabs', initContactTabs);
-  run('clinic-prompt', initClinicPrompt);
   run('blog-filter', initBlogFilter);
   run('open-hours', initOpenHours);
   run('share-links', initShareLinks);

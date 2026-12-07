@@ -1,0 +1,27 @@
+Old path,New path
+/book-online,/contact-us
+/appointment,/contact-us
+/emergency,/services/urgent-care
+/veterinary-services,/services
+/home,/
+/our-team,/about-us
+/book-an-appointment-parliament,/locations/parliament
+/book-an-appointment-north-york,/locations/north-york
+/our-services,/services
+/locations/toronto,/locations/parliament
+/schedule-online-select-location,/contact-us
+/blog-pages/blog-v1,/blog
+/services/pharmacy,/services
+/contact,/contact-us
+/services/surgical-procedures,/services/surgery
+/location-selection-forms,/contact-us
+/services/spay-and-neuter-services,/services/spay-and-neuter
+/services/end-of-life-care,/services
+/company-pages/vets,/about-us
+/company-pages/pricing,/services
+/company-pages/about,/about-us
+/services/nutrition-counseling,/services
+/services/microchipping,/services
+/services/travel-certificates,/services/travel-certificate
+/new-clients,/contact-us
+/services/diagnostic,/services/diagnostics

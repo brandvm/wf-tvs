@@ -12,7 +12,7 @@ wf-tvs.webflow.io only.
 
 - [x] **Google Tag Manager** `GTM-W4QNPPMP` is in the site head code (and
       `loader.html`). Off on webflow.io so tests don't reach the client's
-      reports; `?gtm=1` on a staging URL turns it on. Checked: loads on
+      reports; GTM no longer loads on staging at all (no `?gtm=1`); test with GTM Preview on the live site. Checked: loads on
       www.tvshospitals.com (simulated), not on staging. Only Tag Manager's
       script was checked, not what fires inside it. The no-JavaScript
       fallback that live has was not added.

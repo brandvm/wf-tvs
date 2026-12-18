@@ -42,13 +42,15 @@ published.
 ------------------------------------------------------------ -->
 <meta name="theme-color" content="#000000" />
 <!-- Google Tag Manager (site-specific, carried over from the old site).
-     Off on webflow.io and the Designer preview so testing never reaches the
-     client's reports; add ?gtm=1 to a staging URL to load it there (Tag
-     Assistant's own gtm_debug parameter works too). Custom domains: always on. -->
+     Loads only on tvshospitals.com / www.tvshospitals.com, and only as the
+     top page: never on webflow.io staging, the Designer preview, localhost,
+     a mirror or proxy of the site, or inside an iframe, so nothing but real
+     visits reaches the client's reports. No staging override on purpose:
+     test with GTM Preview on the live site. -->
 <script id="gtm-loader">
   (function (w, d, id) {
     w.dataLayer = w.dataLayer || [];
-    if (/\.webflow\.(io|com)$/.test(location.hostname) && !/[?&]gtm/.test(location.search)) return;
+    if (!/^(www\.)?tvshospitals\.com$/.test(location.hostname) || w.top !== w.self) return;
     w.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
     var s = d.createElement('script');
     s.async = true;

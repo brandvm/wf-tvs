@@ -32,6 +32,7 @@ import { initStickyCta } from './modules/sticky-cta';
 import { initFormReveal } from './modules/form-reveal';
 import { initLazyVideo } from './modules/lazy-video';
 import { initLocationVideo } from './modules/location-video';
+import { initPhoneTracking } from './modules/phone-tracking';
 
 // Each module runs in isolation: one that throws is logged and skipped,
 // and every module after it still initializes.
@@ -85,6 +86,7 @@ function boot() {
   run('sticky-cta', initStickyCta);
   run('lazy-video', initLazyVideo);
   run('location-video', initLocationVideo);
+  run('phone-tracking', initPhoneTracking);
   run('style-guide-nav', initStyleGuideNav);
   // Add project feature initializers here: run('<name>', init<Name>);
 }

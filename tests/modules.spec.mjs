@@ -98,3 +98,29 @@ test('video recipe: refused autoplay starts on the first tap, not before', async
   expect(await page.evaluate(() => window.__played)).toBe(1);
   expect(errors).toEqual([]);
 });
+
+test('phone tracking: tel/sms clicks push phone_click with clinic, page and area', async ({ page }) => {
+  const errors = await setup(page, `
+    <nav class="g-nav"><a id="nav" href="tel:(647)347-3300">Call</a></nav>
+    <section id="hero"><a id="chooser" data-call-chooser="" href="tel:+14165467493">Call / Text</a></section>
+    <section id="cards"><a id="text" href="sms:+14165467493" aria-label="Text (416) 546-7493"><span id="inner">Text</span></a></section>
+    <footer><a id="foot" href="tel:+1 416-546-7493">(416) 546-7493</a></footer>
+    <a id="other" href="mailto:a@b.c">Mail</a>`);
+  // Stop the browser from leaving the page for tel:/sms:.
+  await page.evaluate(() => document.addEventListener('click', (e) => e.preventDefault()));
+  await page.click('#nav');
+  await page.click('#chooser');
+  await page.click('#inner');
+  await page.click('#foot');
+  await page.click('#other');
+  const events = await page.evaluate(() => window.dataLayer);
+  expect(events.map((e) => [e.event, e.clinic, e.contact_method, e.click_area])).toEqual([
+    ['phone_click', 'parliament', 'call', 'nav'],
+    ['call_chooser_open', undefined, undefined, 'hero'],
+    ['phone_click', 'north-york', 'text', 'cards'],
+    ['phone_click', 'north-york', 'call', 'footer'],
+  ]);
+  expect(events[0].phone_number).toBe('+16473473300');
+  expect(events[0].page_path).toBe('/');
+  expect(errors).toEqual([]);
+});

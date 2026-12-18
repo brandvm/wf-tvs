@@ -80,7 +80,10 @@ hidden rows bound to Hours 1/2 time and days (class Location Status Hours).
 
 ### Still to do before launch
 
-- [ ] **Tracking (do first):** GTM `dataLayer` events for call clicks, text
+- [~] **Tracking (do first):** call/text clicks and Call Chooser opens now push
+  `dataLayer` events (module `phone-tracking`, see PHONE-TRACKING.md; GTM/GA4
+  setup still to do). Still open: forms and directions: GTM `dataLayer` events for
+  call clicks, text
   clicks, Call Chooser opens, each form submit (form name + clinic),
   Get directions clicks; check with `pnpm wf:tracking`.
 - [ ] Services template: sticky mobile action bar (Call / Text, Book) and a

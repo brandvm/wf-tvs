@@ -129,3 +129,14 @@ by day; (2) By clinic: clinic × page_path × click_area table, chart of
 `click_area`; (3) Source: `channel` × `clinic`, campaign table, GMB profile
 split via `campaign`; (4) Click log: the raw table with filters for date,
 clinic, channel, page. Filters on every page: clinic, channel, date.
+
+## Status (2026-12-18)
+
+- Sheet "TVS phone clicks (live log)" (account relations@brandvm.com) and the
+  Apps Script web app "TVS phone click log" are deployed and tested: bad
+  token → `denied`, wrong host → `host`, repeat `click_id` → `dup`.
+- GTM draft also holds `cHTML – phone_click to Sheet` (fires on
+  `CE – phone_click`, live hostname only). Nothing is published yet.
+- Looker Studio report "TVS Phone Clicks": started; needs the Sheets
+  authorization and the charts described above.
+- Do not paste the web app URL or token into this repo.

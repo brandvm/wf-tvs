@@ -26,7 +26,20 @@ with `click_area = call-chooser`. Parameters: `click_area`, `page_*`.
 
 Override the area for a block with `data-track-area="name"` on it.
 
-## GTM setup (not done by the code)
+## GTM setup
+
+Done as an unpublished draft in container `GTM-W4QNPPMP` (2026-12-18): 15
+`dlv –` variables, triggers `CE – phone_click` and `CE – call_chooser_open`
+(both only fire when Page Hostname is tvshospitals.com / www.), tags
+`GA4 – phone_click` and `GA4 – call_chooser_open` on G-90WGTXWGW0.
+Importable copy: `tools/sheet-sync/gtm-phone-import.json` (Merge, never
+Overwrite). GA4 event parameter names: `clinic`, `page_clinic`, `click_area`,
+`contact_method`, `visit_channel`, `visit_source`, `visit_medium`,
+`visit_campaign`, `visit_landing_page`, `click_id`. Register the first eight
+as custom dimensions in GA4. Publish the GTM container together with the new
+site bundle.
+
+The older manual steps below are kept for reference.
 
 1. Variables, type Data Layer Variable: `clinic`, `page_clinic`, `page_path`,
    `click_area`, `contact_method`, `phone_number`, `link_text`.

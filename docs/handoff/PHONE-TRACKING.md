@@ -15,6 +15,9 @@ Every tap on a `tel:` or `sms:` link pushes to the GTM `dataLayer`
 | `page_path` | `/north-york-vet` | which page |
 | `click_area` | `nav`, `topbar`, `footer`, `call-chooser`, `sticky-bar`, or the section id | where on the page |
 | `contact_method` | `call` / `text` | call or SMS |
+| `channel` | `paid_search`, `gmb`, `google_maps`, `organic_search`, `organic_social`, `paid_social`, `email`, `referral`, `direct` | where the visitor came from |
+| `source`, `medium`, `campaign`, `landing_page`, `has_click_id` | `google` / `cpc` / `brand` | detail behind the channel |
+| `click_id`, `click_time` | | unique id and ISO time of each click |
 | `phone_number`, `link_text`, `page_title`, `page_location` | | detail |
 
 `call_chooser_open`: the "Call / Text" buttons that open the clinic picker
@@ -46,3 +49,70 @@ value Event count, filtered to event `phone_click`.
   the module normalizes both to one number per clinic.
 - A tel: link not matching either clinic is reported as `clinic: unknown`.
 - Test: `tests/modules.spec.mjs` "phone tracking".
+
+## Clean data: what is blocked
+
+- The module sends only on `tvshospitals.com` / `www.tvshospitals.com`, as the
+  top page (not in an iframe), in a non-automated browser. Same link twice in
+  one second counts once.
+- `loader.html` loads GTM itself only on those hosts (the old `?gtm=1`
+  staging override is gone). **Paste the new GTM snippet into Webflow's site
+  head code** — `loader.html` is the source, Webflow does not read it.
+- In GTM, also give the GA4 tags a condition: `Page Hostname` matches RegEx
+  `^(www\.)?tvshospitals\.com$`. In GA4: Admin > Data streams > the stream >
+  Configure tag settings > Define internal traffic (office IPs) + Data filter
+  Internal traffic = Active, and a developer-traffic filter.
+
+## Channels (ads, organic, GMB, referral)
+
+- Ads: Google Ads auto-tagging (`gclid`) or `utm_medium=cpc` → `paid_search`.
+- **Google Business Profile**: GBP does not tag itself. Edit each profile's
+  website link (and Appointment link) to
+  `https://www.tvshospitals.com/north-york-vet?utm_source=google&utm_medium=organic&utm_campaign=gmb-north-york`
+  (and `…/parliament-vet?…&utm_campaign=gmb-parliament`). Any `gmb`/`gbp` in
+  source/medium/campaign → `gmb`. Without tags, Maps visits still show as
+  `google_maps` when the referrer says so, otherwise `organic_search`.
+- Social/email/referral are read from the referrer or UTMs.
+- The channel is kept for the browser session, so a call tapped on page 3
+  still credits the ad that brought the visitor.
+
+## Google Sheet log (every click, one row)
+
+1. New Google Sheet "TVS phone clicks". Extensions > Apps Script, paste
+   `tools/sheet-sync/Code.gs`. Project settings > Script properties: add
+   `TOKEN` = long random string.
+2. Deploy > New deployment > Web app, Execute as Me, access Anyone. Copy the
+   `/exec` URL.
+3. GTM: Custom HTML tag on trigger `phone_click`, hostname condition as above:
+
+```html
+<script>
+  fetch('https://script.google.com/macros/s/XXXX/exec', {
+    method: 'POST', mode: 'no-cors', keepalive: true,
+    headers: { 'Content-Type': 'text/plain' },
+    body: JSON.stringify({
+      token: 'THE_TOKEN', hostname: location.hostname,
+      click_id: {{DLV click_id}}, click_time: {{DLV click_time}},
+      clinic: {{DLV clinic}}, page_clinic: {{DLV page_clinic}}, page_path: {{DLV page_path}},
+      click_area: {{DLV click_area}}, contact_method: {{DLV contact_method}},
+      channel: {{DLV channel}}, source: {{DLV source}}, medium: {{DLV medium}},
+      campaign: {{DLV campaign}}, landing_page: {{DLV landing_page}},
+      has_click_id: {{DLV has_click_id}}, phone_number: {{DLV phone_number}},
+      link_text: {{DLV link_text}}, page_title: {{DLV page_title}}
+    })
+  });
+</script>
+```
+
+The endpoint and token live in GTM, not in this public repo. The script
+rejects wrong tokens, other hostnames, unknown values and repeated `click_id`s.
+The log holds no names or personal data.
+
+## Looker Studio report
+
+Two sources: **GA4** (trend, channels, conversions) and the **Sheet "Clicks"**
+(every click). Pages: (1) Overview: total clicks, call vs text, by clinic,
+by day; (2) By clinic: clinic × page_path × click_area table, chart of
+`click_area`; (3) Source: `channel` × `clinic`, campaign table, GMB profile
+split via `campaign`; (4) Click log: the raw table with filters for date,
+clinic, channel, page. Filters on every page: clinic, channel, date.

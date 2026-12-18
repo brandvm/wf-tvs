@@ -137,6 +137,9 @@ clinic, channel, page. Filters on every page: clinic, channel, date.
   token → `denied`, wrong host → `host`, repeat `click_id` → `dup`.
 - GTM draft also holds `cHTML – phone_click to Sheet` (fires on
   `CE – phone_click`, live hostname only). Nothing is published yet.
-- Looker Studio report "TVS Phone Clicks": started; needs the Sheets
-  authorization and the charts described above.
+- Looker Studio report "TVS Hospitals – Phone Clicks" (owner relations@brandvm.com,
+  not shared yet) reads the Sheet: total clicks, clicks by clinic and by
+  channel, a table (campaign, page, channel, area, clinic) and date / clinic /
+  channel filters. To do: GA4 data source and the extra pages (by clinic,
+  by source, raw log); make `phone_number` a text field in the data source.
 - Do not paste the web app URL or token into this repo.
